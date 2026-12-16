@@ -1,5 +1,6 @@
 import pygame
 
+from Missile import Missile
 from vaisseau import Vaisseau
 
 
@@ -10,19 +11,26 @@ def main() -> None:
     horloge = pygame.time.Clock()
 
     vaisseau = Vaisseau(400, 520)
+    missiles = pygame.sprite.Group()
 
     en_cours = True
     while en_cours:
         for evenement in pygame.event.get():
             if evenement.type == pygame.QUIT:
                 en_cours = False
+            elif evenement.type == pygame.KEYDOWN and evenement.key == pygame.K_RETURN:
+                # Un missile part du nez du vaisseau
+                missiles.add(Missile(vaisseau.rect.centerx, vaisseau.rect.top))
 
         vaisseau.deplacer(pygame.key.get_pressed(), ecran.get_rect())
+        missiles.update()
 
         ecran.fill((6, 8, 20))
-        vaisseau.dessiner(ecran)
+        vaisseau.update(ecran)
+        missiles.update(ecran)
         pygame.display.flip()
         horloge.tick(60)
+
 
     pygame.quit()
 
