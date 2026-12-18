@@ -5,6 +5,8 @@ from Missile import Missile
 from MissileEnnemi import MissileEnnemi
 from Sentinelle import Sentinelle
 from vaisseau import Vaisseau
+from Score import Score
+
 
 
 def main() -> None:
@@ -16,6 +18,8 @@ def main() -> None:
     vaisseau = Vaisseau(400, 520)
     missiles = pygame.sprite.Group()
     missiles_ennemis = pygame.sprite.Group()
+
+    score = Score()
 
     aliens = pygame.sprite.Group()
     for i in range(8):
@@ -52,8 +56,9 @@ def main() -> None:
         missiles_ennemis.update(ecran_rect)
 
         # Vos missiles détruisent les ennemis (missile et ennemi supprimés)
-        pygame.sprite.groupcollide(missiles, aliens, True, True)
-        pygame.sprite.groupcollide(missiles, sentinelles, True, True)
+        aliens_touches = pygame.sprite.groupcollide(missiles, aliens, True, True)
+        for alien_tue in aliens_touches.values():
+            score.alien_tue(len(alien_tue))
 
         # Un missile ennemi ou un ennemi touche le vaisseau : fin de partie
         if (pygame.sprite.spritecollide(vaisseau, missiles_ennemis, True)
@@ -71,6 +76,7 @@ def main() -> None:
         missiles_ennemis.draw(ecran)
         aliens.draw(ecran)
         sentinelles.draw(ecran)
+        score.dessiner(ecran)
         pygame.display.flip()
         horloge.tick(60)
 
