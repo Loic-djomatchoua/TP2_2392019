@@ -5,8 +5,11 @@ class Vaisseau(pygame.sprite.Sprite):
     def __init__(self, x: int, y: int) -> None:
         super().__init__()
         self.vitesse: int = 5
+        self.vies_max:int = 4
+        self.vies: int = self.vies_max
 
         self.image: pygame.Surface = pygame.Surface((44, 48), pygame.SRCALPHA)
+
         pygame.draw.polygon(self.image, (70, 150, 255),
                             [(22, 0), (44, 41), (29, 35), (22, 48), (15, 35), (0, 41)])
         pygame.draw.circle(self.image, (200, 255, 255), (22, 20), 5)    # cockpit
@@ -30,3 +33,9 @@ class Vaisseau(pygame.sprite.Sprite):
 
     def dessiner(self, ecran: pygame.Surface) -> None:
         ecran.blit(self.image, self.rect)
+
+    def subir_degat(self) -> None:
+        self.vies = max(0, self.vies - 1)
+
+    def est_mort(self) -> bool:
+        return self.vies <= 0
