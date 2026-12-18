@@ -1,6 +1,9 @@
 import pygame
 
+from alien import Alien
 from Missile import Missile
+from MissileEnnemi import MissileEnnemi
+from Sentinelle import Sentinelle
 from vaisseau import Vaisseau
 
 
@@ -12,6 +15,17 @@ def main() -> None:
 
     vaisseau = Vaisseau(400, 520)
     missiles = pygame.sprite.Group()
+    missiles_ennemis = pygame.sprite.Group()
+
+    aliens = pygame.sprite.Group()
+    for i in range(8):
+        aliens.add(Alien(60 + i * 85, 40, numero=i))
+
+    sentinelles = pygame.sprite.Group()
+    x = 100
+    for i, (ecart, vision) in enumerate([(120, 200), (160, 300), (100, 400)]):
+        sentinelles.add(Sentinelle(x, 110, numero=i, vision=vision))
+        x += ecart
 
     en_cours = True
     while en_cours:
@@ -19,18 +33,46 @@ def main() -> None:
             if evenement.type == pygame.QUIT:
                 en_cours = False
             elif evenement.type == pygame.KEYDOWN and evenement.key == pygame.K_RETURN:
-                # Un missile part du nez du vaisseau
                 missiles.add(Missile(vaisseau.rect.centerx, vaisseau.rect.top))
 
-        vaisseau.deplacer(pygame.key.get_pressed(), ecran.get_rect())
+        ecran_rect = ecran.get_rect()
+        vaisseau.deplacer(pygame.key.get_pressed(), ecran_rect)
         missiles.update()
+        aliens.update(ecran_rect)
+        sentinelles.update(ecran_rect)
+
+        # Tirs ennemis
+        maintenant = pygame.time.get_ticks()
+        for alien in aliens:
+            if alien.peut_tirer(maintenant):
+                missiles_ennemis.add(MissileEnnemi(alien.rect.centerx, alien.rect.bottom))
+        for s in sentinelles:
+            if s.peut_tirer(maintenant, vaisseau.rect):
+                missiles_ennemis.add(MissileEnnemi(s.rect.centerx, s.rect.bottom))
+        missiles_ennemis.update(ecran_rect)
+
+        # Vos missiles détruisent les ennemis (missile et ennemi supprimés)
+        pygame.sprite.groupcollide(missiles, aliens, True, True)
+        pygame.sprite.groupcollide(missiles, sentinelles, True, True)
+
+        # Un missile ennemi ou un ennemi touche le vaisseau : fin de partie
+        if (pygame.sprite.spritecollide(vaisseau, missiles_ennemis, True)
+                or pygame.sprite.spritecollide(vaisseau, aliens, False)
+                or pygame.sprite.spritecollide(vaisseau, sentinelles, False)):
+            en_cours = False
+
+        # Victoire : plus aucun ennemi
+        if not aliens and not sentinelles:
+            en_cours = False
 
         ecran.fill((6, 8, 20))
-        vaisseau.update(ecran)
-        missiles.update(ecran)
+        vaisseau.dessiner(ecran)
+        missiles.draw(ecran)
+        missiles_ennemis.draw(ecran)
+        aliens.draw(ecran)
+        sentinelles.draw(ecran)
         pygame.display.flip()
         horloge.tick(60)
-
 
     pygame.quit()
 
