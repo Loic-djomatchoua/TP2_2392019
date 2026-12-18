@@ -7,6 +7,7 @@ from Sentinelle import Sentinelle
 from vaisseau import Vaisseau
 from Score import Score
 from BarreVie import BarreVie
+from Boss import Boss
 
 
 
@@ -23,6 +24,8 @@ def main() -> None:
     barre_vie = BarreVie()
     score = Score()
 
+    boss = None
+    SEUIL_BOSS = 60
     ECART_X = 15  # espace horizontal entre deux aliens (px)
     ECART_Y = 12  # espace vertical entre deux lignes (px)
 
@@ -84,6 +87,23 @@ def main() -> None:
                 missiles_ennemis.add(MissileEnnemi(s.rect.centerx, s.rect.bottom))
         missiles_ennemis.update(ecran_rect)
 
+        # Apparition du boss
+        if boss is None and score.valeur >= SEUIL_BOSS:
+            aliens.empty()
+            sentinelles.empty()
+            missiles_ennemis.empty()
+            boss = Boss(ecran_rect.centerx, 40)
+
+        if boss is not None:
+            boss.update(ecran_rect)
+            missiles_ennemis.add(boss.tirer(maintenant, vaisseau.rect))
+            for _ in pygame.sprite.spritecollide(boss, missiles, True):
+                boss.subir_degat()
+            if boss.rect.colliderect(vaisseau.rect):
+                vaisseau.vies = 0
+            if boss.est_mort():
+                en_cours = False  # victoire
+
         # Vos missiles détruisent les ennemis (missile et ennemi supprimés)
         aliens_touches = pygame.sprite.groupcollide(missiles, aliens, True, True)
         for alien_tue in aliens_touches.values():
@@ -106,9 +126,6 @@ def main() -> None:
         if vaisseau.est_mort():
             en_cours = False
 
-        # Victoire : plus aucun ennemi
-        if not aliens and not sentinelles:
-            en_cours = False
 
         ecran.fill((6, 8, 20))
         vaisseau.dessiner(ecran)
@@ -118,6 +135,8 @@ def main() -> None:
         sentinelles.draw(ecran)
         score.dessiner(ecran)
         barre_vie.dessiner(ecran, vaisseau.vies, vaisseau.vies_max)
+        if boss is not None:
+            boss.dessiner(ecran)
         pygame.display.flip()
         horloge.tick(60)
 
