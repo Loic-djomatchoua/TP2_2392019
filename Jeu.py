@@ -11,7 +11,7 @@ from vaisseau import Vaisseau
 class Jeu:
     def __init__(self) -> None:
         pygame.init()
-        self.ecran = pygame.display.set_mode((Configuration.LARGEUR, Configuration.HAUTEUR))
+        self.ecran = pygame.display.set_mode((Configuration.largeur, Configuration.hauteur))
         pygame.display.set_caption("Vaisseau - Nebula Strike")
         self.horloge = pygame.time.Clock()
         self.ecran_rect = self.ecran.get_rect()
@@ -87,14 +87,14 @@ class Jeu:
             self.vaisseau.sante.tuer()
 
     def _verifier_apparition_boss(self, valeur: int) -> None:
-        if self.boss is None and valeur >= Configuration.SEUIL_BOSS:
+        if self.boss is None and valeur >= Configuration.seuilBoss:
             self.aliens.empty()
             self.sentinelles.empty()
             self.missiles_ennemis.empty()
             self.boss = FabriqueEnnemis.creer_boss(self.ecran_rect)
 
     def _dessiner(self) -> None:
-        self.ecran.fill(Configuration.COULEUR_FOND)
+        self.ecran.fill(Configuration.couleurFond)
         self.vaisseau.dessiner(self.ecran)
         for groupe in (self.missiles_joueur, self.missiles_ennemis, self.aliens, self.sentinelles):
             for entite in groupe:

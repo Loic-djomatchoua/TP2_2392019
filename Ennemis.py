@@ -15,7 +15,7 @@ from Sante import Sante
 class Ennemi(Entite, ABC):
     IMAGE: str = ""
     TAILLE: tuple[int, int] = (60, 45)
-    POINTS: int = Configuration.POINTS_PAR_ENNEMI
+    POINTS: int = Configuration.pointsParEnnemi
 
     def __init__(self, x: int, y: int, deplacement: Deplacement,
                  minuteur: Minuteur, points_de_vie: int = 1) -> None:

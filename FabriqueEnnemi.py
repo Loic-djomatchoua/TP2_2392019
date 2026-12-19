@@ -12,7 +12,7 @@ class FabriqueEnnemis:
     def creer_flotte(ecran_rect: pygame.Rect) -> pygame.sprite.Group:
         flotte = pygame.sprite.Group()
         largeur, hauteur = Alien.TAILLE
-        ecart_x, ecart_y = Configuration.ECART_X, Configuration.ECART_Y
+        ecart_x, ecart_y = Configuration.ecartX, Configuration.ecartY
         zone_hauteur = ecran_rect.height // 2
 
         pas_x, pas_y = largeur + ecart_x, hauteur + ecart_y
