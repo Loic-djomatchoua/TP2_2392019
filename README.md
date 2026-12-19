@@ -4,57 +4,42 @@
 
 ## 2-Fonctionnalités principales :
 
- 
+ | Fonctionnalité | Détail                                                                                                                |
+| -------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Déplacement    | Flèches dans les 4 directions, vitesse de 5 px par image, bloqué aux bords de l'écran.                                |
+| Tir            | Touche Entrée, un missile jaune monte à 10 px par image depuis le nez du vaisseau. Il n'y a pas de limite de cadence. |
+| Vies           | 4 vies (Sante), affichées sous forme de cœurs rouges. Les cœurs perdus restent visibles en gris.                      |
+| Dégâts         | Chaque missile ennemi retire une vie. Le contact avec un ennemi, boss compris, est mortel.                            |
+
+   *Ennemis*
+les aliens : leurs placements sont definis sous forme de grille espacée (couvrant 12 et 15 px) la moitié haute de l'écran
+les sentinelles :3 unités en y = 320, avec des ecarts de 100, 120 et 160 px
+boss:  apparait en haut au centre lorsque le score de 60 est atteint.
 
 ## 3- Structure du projet
 
 ```text
-nebula Strike
+TP2_2392019/
+├── main.py                 
+├── jeu.py                   
+├── configuration.py         
+├── ressources.py           
+├── evenements.py           
+├── entite.py                
+├── sante.py                 
+├── minuteur.py              
+├── deplacement.py          
+├── missile.py               
+├── motifs_tir.py            
+├── vaisseau.py             
+├── ennemis.py               
+├── boss.py                 
+├── fabrique_ennemis.py     
+├── interface.py            
+├── image/
+│   ├── alien1.png          
+│   ├── alien2.png           
+│   └── boss.png             
 ├── pyproject.toml
-├── readme.md
-├── .gitignore
-├── src/
-│   └── projet_jeu_arcade/
-│       ├── __init__.py
-│       ├── main.py
-│       ├── core/
-│       │   ├── jeu.py
-│       │   ├── etat_jeu.py
-│       │   ├── evenements.py
-│       │   ├── entites/
-│       │   │   ├── joueur.py
-│       │   │   ├── ennemi.py
-│       │   │   ├── projectile.py
-│       │   │   └── bonus.py
-│       │   ├── armes/
-│       │   │   ├── arme.py
-│       │   │   ├── laser.py
-│       │   │   ├── missile.py
-│       │   │   └── tir_en_eventail.py
-│       │   ├── vagues/
-│       │   │   ├── vague.py
-│       │   │   └── fabrique_de_vagues.py
-│       │   └── services/
-│       │       ├── service_collisions.py
-│       │       ├── service_score.py
-│       │       └── service_sauvegarde.py
-│       ├── interface/
-│       │   ├── rendu_pygame.py
-│       │   ├── gestionnaire_entrees.py
-│       │   ├── scenes/
-│       │   │   ├── scene_menu.py
-│       │   │   ├── scene_jeu.py
-│       │   │   ├── scene_pause.py
-│       │   │   └── scene_fin_de_partie.py
-│       │   └── ressources/
-│       ├── configuration/
-│       │   └── parametres.py
-│       └── persistance/
-│           ├── depot_scores.py
-│           └── depot_scores_json.py
-└── tests/
-    ├── test_joueur.py
-    ├── test_service_collisions.py
-    ├── test_armes.py
-    ├── test_fabrique_de_vagues.py
-    └── test_service_score.py
+├── README.md
+└── LICENSE
