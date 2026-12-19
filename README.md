@@ -1,24 +1,10 @@
 # 1- Nebula Strike 
 
-un jeu d’arcade spatial où le joueur contrôle un vaisseau, affronte des vagues d’ennemis aux comportements différents, améliore son armement et tente d’obtenir le meilleur score.
+  Ce jeu me rappelle mon enfance, c'est ainsi que m'est venu l'idée de le choisir, car il était disponible un peu partout autour de nous dans les salles d'arcade et sur les téléphones mobiles. Nebula Strike est un jeu d'arcade dans lequel un vaisseau se charge de tuer les ennemis aliens en face de lui. Ceci est la version de base , mais j'ai effectué certaines modifications pour le rendre un peu plus interessant à jouer. Le vaisseau se charge de tuer les aliens et les aliens projettent aussi des missiles pour rendre le jeu un peu plus complexe pour le joueur. Dans un premier temps, pour tuer les aliens , il faut que le joueur clique sur le bouton "Enter" pour tirer des missiles sans délai.
 
 ## 2-Fonctionnalités principales :
 
- . Menu principal, écran de jeu, pause, game over et écran des meilleurs scores.
-
- . Contrôle du vaisseau au clavier, tir automatique ou manuel, déplacements limités à l’écran.
-
- . Vagues d’ennemis progressives avec plusieurs types : ennemi simple, kamikaze, tireur, boss.
-
- . Système de collisions entre projectiles, ennemis et joueur.
-
- . Armements interchangeables : laser simple, tir double, missile, tir en éventail.
-
- . Système de score, combo, vies/bouclier, power-ups et progression par vagues.
-
- . Sauvegarde locale des meilleurs scores en JSON .
-
- . Effets visuels simples : sprites, animations, explosions, sons et interface de jeu.
+ 
 
 ## 3- Structure du projet
 
